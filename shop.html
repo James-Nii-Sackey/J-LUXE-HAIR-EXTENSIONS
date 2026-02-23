@@ -1,0 +1,2014 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>J'LUXE Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* Sidebar active blink */
+      .sidebar-link {
+        border-left: 3px solid transparent;
+        padding-left: 6px;
+        text-align: left;
+        color: #000;
+        text-decoration: none;
+      }
+      .sidebar-link:hover {
+        text-decoration: underline;
+      }
+      .sidebar-link.active {
+        font-weight: 700;
+        border-left-color: #000;
+        animation: sidebarBlinkAlt 1s ease-in-out;
+      }
+      @keyframes sidebarBlinkAlt {
+        0% {
+          border-left-color: transparent;
+        }
+        50% {
+          border-left-color: #ff4500;
+        }
+        100% {
+          border-left-color: #ff4500;
+        }
+      }
+
+      /* Product card animation */
+      .product-card {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s forwards;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-img-top {
+        height: 220px;
+        object-fit: cover;
+      }
+      @media (max-width: 576px) {
+        .card-img-top {
+          height: 180px;
+        }
+      }
+
+      #paginationControls {
+        display: flex;
+        justify-content: center;
+        margin-top: 1.5rem;
+        gap: 0.5rem;
+      }
+
+      /* Hero title animation */
+      .hero-title {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        animation:
+          heroFadeIn 1s ease-out forwards,
+          heroPulse 3s ease-in-out 1s infinite;
+        letter-spacing: 1px;
+      }
+
+      @keyframes heroFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(30px) scale(0.95);
+        }
+        60% {
+          opacity: 1;
+          transform: translateY(0) scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes heroPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.03);
+        }
+      }
+      .footer-social a {
+        text-decoration: none; /* remove underline */
+        transition: color 0.2s ease;
+      }
+
+      .footer-social a:hover {
+        text-decoration: none;
+        color: #f8d210;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top"
+    >
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="index.html"
+        >
+          <img
+            src="./images/IMG_6100.JPG"
+            alt="J'LUXE Logo"
+            style="
+              height: 40px;
+              width: 40px;
+              border-radius: 50%;
+              object-fit: cover;
+            "
+          />
+          <span class="fw-bold d-none d-md-inline">J’LUXE HAIR</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html"
+                ><i class="bi bi-bag-fill"></i
+              ></a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3">
+            <form
+              class="d-flex"
+              role="search"
+              id="searchForm"
+              onsubmit="event.preventDefault()"
+            >
+              <input
+                class="form-control form-control-sm me-2"
+                type="search"
+                id="searchInput"
+                placeholder="Search products..."
+              />
+              <button class="btn btn-outline-dark btn-sm" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </form>
+            <a
+              href="#"
+              class="position-relative text-decoration-none fs-4"
+              data-bs-toggle="modal"
+              data-bs-target="#cartModal"
+            >
+              🛒
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                style="font-size: 0.6rem; padding: 0.2em 0.4em"
+                id="cartCountBadge"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section text-center py-5 bg-light border-bottom">
+      <div class="container">
+        <h1 class="display-5 fw-bold mb-3 hero-title">
+          Welcome to J'LUXE Hair Collections
+        </h1>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container py-5">
+      <div class="row">
+        <!-- Sidebar -->
+        <aside class="col-12 col-md-3 mb-4 mb-md-0">
+          <div class="border rounded-3 p-3 shadow-sm">
+            <h6 class="fw-bold mb-3">
+              <i class="fa-solid fa-list-ul me-2"></i> Categories
+            </h6>
+            <ul class="list-unstyled small mb-3">
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link category-link active"
+                  data-category="all"
+                >
+                  All Hair
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link category-link"
+                  data-category="raw-curly"
+                >
+                  Raw Curly Bundles
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link category-link"
+                  data-category="straight"
+                >
+                  Straight Bundles
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link category-link"
+                  data-category="body-wave"
+                >
+                  Body Wave
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link category-link"
+                  data-category="closures"
+                >
+                  Lace Closures
+                </button>
+              </li>
+            </ul>
+
+            <h6 class="fw-bold mb-3">Price Range</h6>
+            <ul class="list-unstyled small mb-3">
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link price-link"
+                  data-price-range="0-500"
+                >
+                  GHS 0 - GHS 500
+                </button>
+              </li>
+            </ul>
+
+            <h6 class="fw-bold mb-3">Brand</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link brand-link"
+                  data-brand="premium-style"
+                >
+                  Premium Style
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link brand-link"
+                  data-brand="natural-care"
+                >
+                  Natural Care
+                </button>
+              </li>
+              <li class="mb-2">
+                <button
+                  class="btn btn-link p-0 sidebar-link brand-link"
+                  data-brand="luxury-hair"
+                >
+                  Luxury Hair
+                </button>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Products + Sort -->
+        <section class="col-12 col-md-9">
+          <div
+            class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 gap-2"
+          >
+            <h2 class="h5 mb-0">Shop Collections</h2>
+            <div class="d-flex align-items-center gap-2">
+              <label for="sortSelect" class="small mb-0">Sort by:</label>
+              <select
+                id="sortSelect"
+                class="form-select form-select-sm"
+                style="max-width: 220px"
+              >
+                <option value="default">Recommended</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="row g-4" id="productGrid">
+            <!-- 16 Product Cards -->
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="premium-style"
+              data-price="1500"
+              data-date="2024-10-01"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/Black colored bundles and closures.jpeg"
+                  class="card-img-top"
+                  alt="Raw Curly Bundle 1"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">
+                    Black colored bundles and closures
+                  </h6>
+                  <p class="card-text small text-muted mb-2">8" | Black</p>
+                  <p class="fw-bold mb-3">GHS 1500</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="natural-care"
+              data-price="1750"
+              data-date="2024-09-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/Black colored bundles and closures.jpeg"
+                  class="card-img-top"
+                  alt="Black colored bundles and closures"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">
+                    Black colored bundles and closures
+                  </h6>
+                  <p class="card-text small text-muted mb-2">10" | Black</p>
+                  <p class="fw-bold mb-3">GHS 1750</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="premium-style"
+              data-price="1950"
+              data-date="2024-08-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/Black colored bundles and closures.jpeg"
+                  class="card-img-top"
+                  alt="Straight Bundle 1"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">
+                    Black colored bundles and closures
+                  </h6>
+                  <p class="card-text small text-muted mb-2">12" | Black</p>
+                  <p class="fw-bold mb-3">GHS 1950</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="luxury-hair"
+              data-price="1600"
+              data-date="2024-07-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/brown wig.jpeg"
+                  class="card-img-top"
+                  alt="Brown Wig"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">Colored bundles and closures</h6>
+                  <p class="card-text small text-muted mb-2">8" | Brown</p>
+                  <p class="fw-bold mb-3">GHS 1600</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Repeat similar for products 5-16 -->
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="natural-care"
+              data-price="470"
+              data-date="2024-07-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/Black colored bundles and closures.jpeg"
+                  class="card-img-top"
+                  alt="Colored bundles and closures"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">Colored bundles and closures</h6>
+                  <p class="card-text small text-muted mb-2">10" | Brown</p>
+                  <p class="fw-bold mb-3">GHS 1750</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="luxury-hair"
+              data-price="460"
+              data-date="2024-07-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/brown wig.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#27 | 100pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="420"
+              data-date="2024-06-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/brown wig.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#30 | 150pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="natural-care"
+              data-price="440"
+              data-date="2024-06-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/Black colored bundles and closures.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#1 | 300pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products 9-16 -->
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="luxury-hair"
+              data-price="35"
+              data-date="2024-06-10"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/2 -300.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#2 | 300pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="premium-style"
+              data-price="35"
+              data-date="2024-05-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/24 -100.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#24 | 100pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="premium-style"
+              data-price="35"
+              data-date="2024-05-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/350 - 150.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#350 | 150pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="luxury-hair"
+              data-price="35"
+              data-date="2024-05-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/33 - 150p.jpeg"
+                  class="card-img-top"
+                  alt="OUTRÉ HAIR EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">OUTRÉ HAIR EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#33 | 150pcs</p>
+                  <p class="fw-bold mb-3">GHS 35</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-05-10"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/C16 - 20.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#C16" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-04-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS OT33.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">OT33/3" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-04-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 3.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2"># Bug" | 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 4.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">OTIB/33"| 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second set of products (continuation) -->
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-10-01"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 5.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">
+                    OTIB/27" | 12pcs
+                  </p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-09-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 6.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#32" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-08-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 8.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#33" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="luxury-hair"
+              data-price="40"
+              data-date="2024-07-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 9.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">OT4/30" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-07-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 10.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#B29" | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="luxury-hair"
+              data-price="40"
+              data-date="2024-07-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 11.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">P30/33 | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-06-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 12.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">T33/27 | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-06-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 13.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#350 | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="luxury-hair"
+              data-price="40"
+              data-date="2024-06-10"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 14.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">1B | 30pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-05-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/ITALIAN CURLS EXTENSIONS 15.jpeg"
+                  class="card-img-top"
+                  alt="ITALIAN CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">ITALIAN CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#30 | 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-05-20"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW 1.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#1B | 50pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="luxury-hair"
+              data-price="40"
+              data-date="2024-05-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW2.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#30 | 30pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="raw-curly"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-05-10"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW 3.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#33 | 30pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="straight"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-04-25"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW 4.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#BUG | 10pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="body-wave"
+              data-brand="natural-care"
+              data-price="40"
+              data-date="2024-04-15"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW 5.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#OTB29 | 10pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="./images/NEW 6.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T30| 30pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/img new 1.jpeg"
+                  class="card-img-top"
+                  alt="BONE STRAIGHT EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">BONE STRAIGHT EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#TBUG| 20pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 1.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#1B| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 2.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#24| 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 3.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#C16| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 4.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#OT33/30| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 5.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#30| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 6.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T30/27| 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 7.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T33| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 8.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T33/27| 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 9.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T30| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 10.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#OT-4/30| 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 11.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#P30/33| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 12.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#350| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 13.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#T33/27| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 13.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">P27/33| 24pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-6 col-lg-3 product-card"
+              data-category="closures"
+              data-brand="premium-style"
+              data-price="40"
+              data-date="2024-04-05"
+            >
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  src="images/Last 14.jpeg"
+                  class="card-img-top"
+                  alt="SPIRAL CURLS EXTENSIONS"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title mb-1">SPIRAL CURLS EXTENSIONS</h6>
+                  <p class="card-text small text-muted mb-2">#27| 12pcs</p>
+                  <p class="fw-bold mb-3">GHS 40</p>
+                  <button
+                    class="btn btn-dark btn-sm mt-auto d-flex justify-content-center align-items-center gap-2 add-to-cart-btn"
+                  >
+                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Controls -->
+          <div id="paginationControls">
+            <button class="btn btn-outline-dark btn-sm" id="prevPage">
+              ← Prev
+            </button>
+            <button class="btn btn-outline-dark btn-sm" id="nextPage">
+              Next →
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Your Cart</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <h6>Customer Details</h6>
+            <form id="cartForm" class="row g-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="customerName"
+                  placeholder="Name"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="customerEmail"
+                  placeholder="Email"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="customerPhone"
+                  placeholder="Phone"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="customerLocation"
+                  placeholder="Location"
+                  required
+                />
+              </div>
+            </form>
+
+            <h6 class="mt-3">Cart Items</h6>
+            <ul id="cartItems" class="list-group mb-3 small"></ul>
+
+            <p class="fw-bold">Total: GHS <span id="cartTotal">0</span></p>
+            <hr />
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary" id="continueBtn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-3 mt-4">
+      <div
+        class="container d-flex justify-content-between align-items-center small"
+      >
+        <!-- Left: social media icons -->
+        <div class="footer-social">
+          <a
+            href="https://www.snapchat.com/add/YOUR_USERNAME"
+            class="text-white me-3"
+          >
+            <i class="fa-brands fa-snapchat"></i>
+          </a>
+
+          <a href="https://wa.me/put ur number here" class="text-white me-3">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@YourTikTokName"
+            class="text-white me-3"
+          >
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+
+        <!-- Center: your original footer text -->
+        <div class="text-center flex-grow-1">
+          <i class="fa-solid fa-bag-shopping me-2"></i>
+          J'LUXE Hair Extensions &copy; <span id="year"></span>. All rights
+          reserved.
+        </div>
+
+        <!-- Right: empty to balance spacing -->
+        <div></div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Year in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const products = Array.from(document.querySelectorAll(".product-card"));
+      let currentPage = 1;
+      const perPage = 8;
+      let filteredProducts = [...products]; // Current filtered products
+
+      // ---------- PAGINATION ----------
+      function renderPage(page) {
+        const start = (page - 1) * perPage;
+        const end = page * perPage;
+
+        filteredProducts.forEach((p, i) => {
+          p.style.display = i >= start && i < end ? "block" : "none";
+        });
+      }
+
+      function refreshView() {
+        currentPage = 1;
+        renderPage(currentPage);
+      }
+
+      renderPage(currentPage);
+
+      document.getElementById("prevPage").addEventListener("click", () => {
+        if (currentPage > 1) currentPage--;
+        renderPage(currentPage);
+      });
+
+      document.getElementById("nextPage").addEventListener("click", () => {
+        if (currentPage < Math.ceil(filteredProducts.length / perPage))
+          currentPage++;
+        renderPage(currentPage);
+      });
+
+      // ---------- CATEGORY FILTER ----------
+      document.querySelectorAll(".category-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".category-link")
+            .forEach((el) => el.classList.remove("active"));
+          btn.classList.add("active");
+
+          const category = btn.dataset.category;
+          filteredProducts =
+            category === "all"
+              ? [...products]
+              : products.filter((p) => p.dataset.category === category);
+
+          refreshView();
+
+          setTimeout(() => {
+            const firstProduct = filteredProducts[0];
+            if (firstProduct) {
+              firstProduct.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }, 50);
+        });
+      });
+
+      // ---------- SEARCH ----------
+      const searchForm = document.getElementById("searchForm");
+      const searchInput = document.getElementById("searchInput");
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query === "") {
+          // show all based on current category
+          const activeCategoryBtn = document.querySelector(
+            ".category-link.active",
+          );
+          const category = activeCategoryBtn
+            ? activeCategoryBtn.dataset.category
+            : "all";
+
+          filteredProducts =
+            category === "all"
+              ? [...products]
+              : products.filter((p) => p.dataset.category === category);
+        } else {
+          filteredProducts = products.filter((p) => {
+            const title = p
+              .querySelector(".card-title")
+              .textContent.toLowerCase();
+            const details = p
+              .querySelector(".card-text")
+              .textContent.toLowerCase();
+            return title.includes(query) || details.includes(query);
+          });
+        }
+
+        refreshView();
+
+        setTimeout(() => {
+          const firstProduct = filteredProducts[0];
+          if (firstProduct) {
+            firstProduct.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        }, 50);
+      });
+
+      // ---------- SORT ----------
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        const sortType = e.target.value;
+
+        if (sortType === "low-high") {
+          filteredProducts.sort(
+            (a, b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price),
+          );
+        } else if (sortType === "high-low") {
+          filteredProducts.sort(
+            (a, b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price),
+          );
+        } else if (sortType === "newest") {
+          filteredProducts.sort((a, b) => {
+            return (
+              new Date(b.dataset.date).getTime() -
+              new Date(a.dataset.date).getTime()
+            );
+          });
+        } else {
+          // default: back to original order as in DOM
+          filteredProducts = [...products];
+        }
+
+        refreshView();
+
+        setTimeout(() => {
+          const firstProduct = filteredProducts[0];
+          if (firstProduct) {
+            firstProduct.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        }, 50);
+      });
+
+      // ---------- CART LOGIC ----------
+      let cart = [];
+
+      const cartCountBadge = document.getElementById("cartCountBadge");
+      const cartItemsList = document.getElementById("cartItems");
+      const cartTotalSpan = document.getElementById("cartTotal");
+      const continueBtn = document.getElementById("continueBtn");
+
+      // Load cart from localStorage if exists
+      function loadCart() {
+        const saved = localStorage.getItem("jluxeCart");
+        if (saved) {
+          cart = JSON.parse(saved);
+        } else {
+          cart = [];
+        }
+        updateCartUI();
+      }
+
+      function saveCart() {
+        localStorage.setItem("jluxeCart", JSON.stringify(cart));
+      }
+
+      function updateCartUI() {
+        cartCountBadge.textContent = cart.length;
+        cartItemsList.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price;
+
+          const li = document.createElement("li");
+          li.className =
+            "list-group-item d-flex justify-content-between align-items-start";
+
+          li.innerHTML = `
+            <div>
+              <div class="fw-bold">${item.name}</div>
+              <small>${item.details}</small>
+            </div>
+            <div class="text-end">
+              <div>GHS ${item.price.toFixed(2)}</div>
+              <button class="btn btn-sm btn-link text-danger p-0 remove-item-btn" data-index="${index}">
+                Remove
+              </button>
+            </div>
+          `;
+
+          cartItemsList.appendChild(li);
+        });
+
+        cartTotalSpan.textContent = total.toFixed(2);
+
+        // Attach remove handlers
+        document.querySelectorAll(".remove-item-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const index = e.target.dataset.index;
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+          });
+        });
+      }
+
+      // Add to cart buttons
+      document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cardBody = btn.closest(".card-body");
+          const name = cardBody.querySelector(".card-title").textContent.trim();
+          const details = cardBody
+            .querySelector(".card-text")
+            .textContent.trim();
+          const priceText = cardBody
+            .querySelector(".fw-bold")
+            .textContent.replace("GHS", "")
+            .trim();
+          const price = parseFloat(priceText);
+
+          cart.push({ name, details, price });
+          saveCart();
+          updateCartUI();
+        });
+      });
+
+      // Continue button (just shows summary for now)
+      continueBtn.addEventListener("click", () => {
+        const name = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("customerEmail").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+        const location = document
+          .getElementById("customerLocation")
+          .value.trim();
+
+        if (!name || !email || !phone || !location) {
+          alert("Please fill in all customer details.");
+          return;
+        }
+
+        if (cart.length === 0) {
+          alert("Your cart is empty.");
+          return;
+        }
+
+        // Prepare cart data for Firebase
+        const cartData = {
+          customer: {
+            name: name,
+            email: email,
+            phone: phone,
+            location: location,
+          },
+          items: cart,
+          total: parseFloat(cartTotalSpan.textContent),
+          timestamp: new Date().toISOString(),
+        };
+
+        // Send to Firebase
+        window.sendCartToFirebase(cartData);
+
+        // Show summary
+        let summary = `Customer:\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nLocation: ${location}\n\nCart:\n`;
+        cart.forEach((item, i) => {
+          summary += `${i + 1}. ${item.name} - ${
+            item.details
+          } - GHS ${item.price.toFixed(2)}\n`;
+        });
+        summary += `\nTotal: GHS ${cartTotalSpan.textContent}`;
+
+        alert(summary + "\n\nOrder submitted successfully!");
+
+        // Clear cart after submission
+        cart = [];
+        saveCart();
+        updateCartUI();
+
+        // Clear form
+        document.getElementById("cartForm").reset();
+
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(
+          document.getElementById("cartModal"),
+        );
+        modal.hide();
+      });
+
+      // Load cart on page init
+      loadCart();
+    </script>
+    <script type="module">
+      // Firebase SDK
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        push,
+      } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js";
+
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      const firebaseConfig = {
+        apiKey: "AIzaSyD3oiSgydSE8gvHRBI6DOxbybOBxAv7MsU",
+        authDomain: "jluxe-shop-cfaf0.firebaseapp.com",
+        databaseURL: "https://jluxe-shop-cfaf0-default-rtdb.firebaseio.com",
+        projectId: "jluxe-shop-cfaf0",
+        storageBucket: "jluxe-shop-cfaf0.firebasestorage.app",
+        messagingSenderId: "918383750990",
+        appId: "1:918383750990:web:510048273177908295781f",
+        measurementId: "G-4NZ0LXKB47",
+      };
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Function to send cart data
+      window.sendCartToFirebase = (cartData) => {
+        const cartRef = ref(db, "orders");
+        push(cartRef, cartData)
+          .then(() => {
+            // Success - don't alert, the main script already handles this
+          })
+          .catch((err) => console.error("Firebase error:", err));
+      };
+
+      // Example cart functionality
+      window.addEventListener("DOMContentLoaded", () => {
+        const sendBtn = document.getElementById("sendCartBtn");
+        sendBtn.addEventListener("click", () => {
+          // Sample cart data
+          const cartData = {
+            items: [
+              { name: "Product 1", quantity: 2, price: 20 },
+              { name: "Product 2", quantity: 1, price: 15 },
+            ],
+            total: 55,
+            timestamp: Date.now(),
+          };
+          window.sendCartToFirebase(cartData);
+        });
+      });
+    </script>
+  </body>
+</html>

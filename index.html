@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>J’LUXE HAIR EXTENSIONS , RAW BUNDLES AND CLOSURES</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top"
+    >
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#home">
+          <img
+            src="./images/IMG_6100.JPG"
+            alt="J'LUXE Logo"
+            style="
+              height: 40px;
+              width: auto;
+              object-fit: contain;
+              border-radius: 50%;
+            "
+          />
+        </a>
+        <!-- Hamburger -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About </a>
+            </li>
+
+            <!-- Services - single link, no dropdown -->
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+
+            <!-- Products -->
+            <li class="nav-item">
+              <a class="nav-link" href="#products"> Products</a>
+            </li>
+
+            <!-- Contact Us -->
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact </a>
+            </li>
+          </ul>
+
+          <!-- Right side: Admin + Cart -->
+          <div class="d-flex align-items-center gap-3">
+            <!-- Admin Panel icon -->
+            <a
+              class="nav-link"
+              href="#"
+              data-bs-toggle="modal"
+              data-bs-target="#adminLoginModal"
+            >
+              <i class="bi bi-person-lock"></i> Admin
+            </a>
+
+            <!-- Add to Cart -->
+            <a href="shop.html" style="text-decoration: none">
+              <button
+                class="btn btn-outline-dark btn-sm d-flex align-items-center"
+              >
+                <i class="bi bi-cart me-1"></i>
+                Shop Now
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-section">
+      <h1 class="hero-text">WELCOME TO J'LUXE HAIR EXTENSIONS</h1>
+      <a href="shop.html">
+        <button class="hero-btn">Shop Now</button>
+      </a>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="container my-4">
+      <div class="row g-3 align-items-stretch justify-content-center">
+        <!-- White text box centered -->
+        <div class="col-12 col-md-8">
+          <div
+            class="inner-section2 bg-white rounded-3 shadow-sm p-3 h-100 text-center"
+          >
+            <h2 class="inner-s-text reveal-on-scroll">
+              J’LUXE HAIR EXTENSIONS , RAW BUNDLES AND CLOSURES
+            </h2>
+            <p class="text reveal-on-scroll">
+              Welcome to J'LUXE Hair Extensions, your premier destination for
+              high-quality hair extensions and wigs. We are dedicated to
+              providing you with the finest products that enhance your natural
+              beauty and boost your confidence. Our extensive collection
+              features a variety of styles, lengths, and textures to suit every
+              individual's unique preferences. Whether you're looking for a
+              subtle enhancement or a bold transformation, J'LUXE Hair
+              Extensions has got you covered. Experience the luxury of beautiful
+              hair with us today!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE GRID / PRODUCTS -->
+    <section class="container my-4" id="products">
+      <h3 class="mb-3 text-center">PRODUCTS</h3>
+      <div class="row g-3">
+        <div class="col-6 col-md-3 reveal-on-scroll">
+          <div class="im-ins w-100 product-box">
+            <img src="./images/eeeee.png" class="Quotre" />
+          </div>
+          <p class="product-name text-center mt-2">Luxury Wig</p>
+        </div>
+        <div class="col-6 col-md-3 reveal-on-scroll">
+          <div class="im-ins w-100 product-box">
+            <img src="./images/hj.jpeg" class="Quotre" />
+          </div>
+          <p class="product-name text-center mt-2">Italian Curl</p>
+        </div>
+        <div class="col-6 col-md-3 reveal-on-scroll">
+          <div class="im-ins w-100 product-box">
+            <img src="./images/ghj.jpeg" class="Quotre" />
+          </div>
+          <p class="product-name text-center mt-2">Boho Curl</p>
+        </div>
+        <div class="col-6 col-md-3 reveal-on-scroll">
+          <div class="im-ins w-100 product-box">
+            <img src="./images/bbbb.jpeg" class="Quotre" />
+          </div>
+          <p class="product-name text-center mt-2">Straight Wig</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Left Column - Images and Stats -->
+          <div class="col-lg-6">
+            <div class="row">
+              <!-- Stats Card -->
+              <div class="col-12">
+                <div class="stats-card">
+                  <div class="stats-text">
+                    Quality hair extensions for every style and occasion J’LUXE
+                    HAIR EXTENSIONS
+                  </div>
+                  <div class="avatar-grid mt-3"></div>
+                </div>
+              </div>
+
+              <!-- Product Images -->
+              <div class="col-6">
+                <div class="product-card">
+                  <img src="/images/sarah 2.jpeg" alt=" " />
+                  <div class="product-rating">
+                    <div class="rating-title">CEO</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="product-card product-image-2">
+                  <img
+                    src="https://i.pinimg.com/736x/8d/93/ae/8d93aea59f94291e636b90809da37716.jpg"
+                    alt="Pinterest Image"
+                  />
+                </div>
+                <div class="emoji-row">😍 😊 😁 😝 🤩</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - About Content -->
+          <div class="col-lg-6">
+            <div class="about-content">
+              <div class="about-subtitle">J’LUXE HAIR EXTENSIONS</div>
+              <h1 class="about-title">ABOUT US</h1>
+              <p class="about-description">
+                At J'LUXE Hair Extensions, we are passionate about providing our
+                customers with the highest quality hair extensions and wigs. Our
+                mission is to enhance your natural beauty and boost your
+                confidence through our premium products. With a commitment to
+                excellence, we source only the finest materials to ensure that
+                every strand of hair meets our rigorous standards. Whether
+                you're looking for a subtle enhancement or a bold new look, we
+                have the perfect solution for you. Experience the luxury of
+                beautiful hair with J'LUXE Hair Extensions today!
+              </p>
+              <a href="shop.html" class="explore-btn">Click to Shop</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+      <section class="top-section">
+        <div class="container">
+          <h2 class="section-title text-center mb-4">OUR SERVICES</h2>
+          <p class="section-description text-center mb-5">
+            We offer a variety of services to cater to your beauty needs. Check
+            out our stunning wigs and hair extension collection below!
+          </p>
+        </div>
+
+        <!-- Bottom Section - Categories -->
+        <section class="category-section">
+          <div class="container-fluid p-0">
+            <div class="row g-0">
+              <!-- Wave Category -->
+              <div class="col-lg-4">
+                <div class="category-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=400&fit=crop"
+                    alt="Wave Hair"
+                  />
+                  <div class="category-overlay">
+                    <h3 class="category-title">Outré Extensions</h3>
+                    <p class="category-description">
+                      Check out our popular Beauty Wigs
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Straight Category -->
+              <div class="col-lg-4">
+                <div class="category-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=400&fit=crop"
+                    alt="Straight Hair"
+                  />
+                  <div class="category-overlay">
+                    <h3 class="category-title">Italian Curls Extensions</h3>
+                    <p class="category-description">
+                      Check out our popular Straight Wigs
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Curls Category -->
+              <div class="col-lg-4">
+                <div class="category-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&h=400&fit=crop"
+                    alt="Curly Hair"
+                  />
+                  <div class="category-overlay">
+                    <h3 class="category-title">Boho Curls Extensions</h3>
+                    <p class="category-description">
+                      Check out our Malaysian Curls Wigs
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <footer class="bg-dark text-white py-3 mt-4">
+      <div
+        class="container d-flex justify-content-between align-items-center small"
+      >
+        <!-- Left: social media icons -->
+        <div class="footer-social">
+          <a
+            href="https://snapchat.com/t/O9HVcOVm"
+            class="text-white me-3"
+          >
+            <i class="fa-brands fa-snapchat"></i>
+          </a>
+
+          <a href="https://wa.me/233542236067" class="text-white me-3">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@esis.hairs.extens?_r=1&_t=ZS-949sanVS6XC"
+            class="text-white me-3"
+          >
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+
+        <!-- Center: your original footer text -->
+        <div class="text-center flex-grow-1">
+          <i class="fa-solid fa-bag-shopping me-2"></i>
+          J’LUXE Hair Extensions &copy; <span id="year"></span>. All rights
+          reserved.
+        </div>
+
+        <!-- Right: empty to balance spacing -->
+        <div></div>
+      </div>
+    </footer>
+
+    <!-- SCROLL ANIMATION + NAVBAR BEHAVIOUR -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Scroll animation for text
+        const elements = document.querySelectorAll(".reveal-on-scroll");
+
+        const options = {
+          threshold: 0.2,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            } else {
+              // remove to allow re-animate when scrolling back
+              entry.target.classList.remove("visible");
+            }
+          });
+        }, options);
+
+        elements.forEach((el) => observer.observe(el));
+
+        // Close navbar on link click (only when open on mobile)
+        const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+        const navbarCollapse = document.getElementById("mainNavbar");
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function () {
+            if (navbarCollapse.classList.contains("show")) {
+              const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                toggle: false,
+              });
+              bsCollapse.hide();
+            }
+          });
+        });
+      });
+    </script>
+    <!-- Admin Login Modal -->
+    <!-- Admin Login Modal -->
+    <div
+      class="modal fade"
+      id="adminLoginModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-dialog-centered d-flex justify-content-center"
+      >
+        <div class="modal-content portrait-modal p-4 shadow-lg">
+          <div class="modal-header border-0 justify-content-center">
+            <h5 class="modal-title fw-bold">Admin Login</h5>
+          </div>
+          <div class="modal-body">
+            <form id="adminLoginForm">
+              <input
+                type="email"
+                class="form-control mb-3"
+                id="adminEmail"
+                placeholder="Email"
+                required
+              />
+              <input
+                type="password"
+                class="form-control mb-3"
+                id="adminPassword"
+                placeholder="Password"
+                required
+              />
+              <!-- ADD THIS LINE -->
+              <div
+                id="loginError"
+                class="alert alert-danger d-none"
+                role="alert"
+              ></div>
+
+              <!-- ADD id="loginBtn" TO THIS BUTTON -->
+              <button
+                type="submit"
+                class="btn btn-dark w-100 rounded-pill"
+                id="loginBtn"
+              >
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+      // Import Firebase modules
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+      // Your Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyD3oiSgydSE8gvHRBI6DOxbybOBxAv7MsU",
+        authDomain: "jluxe-shop-cfaf0.firebaseapp.com",
+        databaseURL: "https://jluxe-shop-cfaf0-default-rtdb.firebaseio.com",
+        projectId: "jluxe-shop-cfaf0",
+        storageBucket: "jluxe-shop-cfaf0.firebasestorage.app",
+        messagingSenderId: "918383750990",
+        appId: "1:918383750990:web:510048273177908295781f",
+        measurementId: "G-4NZ0LXKB47",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      // Handle login form submission
+      document
+        .getElementById("adminLoginForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("adminEmail").value.trim();
+          const password = document
+            .getElementById("adminPassword")
+            .value.trim();
+          const loginBtn = document.getElementById("loginBtn");
+          const errorDiv = document.getElementById("loginError");
+
+          // Hide previous errors
+          errorDiv.classList.add("d-none");
+
+          // Disable button and show loading state
+          loginBtn.disabled = true;
+          loginBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+
+          try {
+            // Sign in with Firebase Authentication
+            const userCredential = await signInWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+
+            // Successfully signed in
+            console.log("Logged in as:", userCredential.user.email);
+
+            // Redirect to messages page
+            window.location.href = "messages.html";
+          } catch (error) {
+            // Handle errors
+            console.error("Login error:", error);
+
+            let errorMessage = "Login failed. Please try again.";
+
+            switch (error.code) {
+              case "auth/invalid-email":
+                errorMessage = "Invalid email address.";
+                break;
+              case "auth/user-disabled":
+                errorMessage = "This account has been disabled.";
+                break;
+              case "auth/user-not-found":
+                errorMessage = "No account found with this email.";
+                break;
+              case "auth/wrong-password":
+                errorMessage = "Incorrect password.";
+                break;
+              case "auth/invalid-credential":
+                errorMessage = "Invalid email or password.";
+                break;
+              case "auth/too-many-requests":
+                errorMessage =
+                  "Too many failed login attempts. Please try again later.";
+                break;
+            }
+
+            errorDiv.textContent = errorMessage;
+            errorDiv.classList.remove("d-none");
+
+            // Re-enable button
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = "Sign In";
+          }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

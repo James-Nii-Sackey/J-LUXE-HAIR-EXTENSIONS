@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Messages - J’LUXE Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f5f5f5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .page-header {
+        border-bottom: 1px solid #ddd;
+        padding: 1rem 0;
+        margin-bottom: 1rem;
+      }
+      .message-card {
+        border-left: 4px solid #000;
+      }
+      .badge-pill {
+        border-radius: 50rem;
+      }
+      .msg-actions {
+        gap: 0.5rem;
+      }
+      .footer-social a {
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .footer-social a:hover {
+        text-decoration: none;
+        color: #f8d210;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top"
+    >
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="index.html"
+        >
+          <img
+            src="./images/IMG_6100.JPG"
+            alt="J'LUXE Logo"
+            style="
+              height: 40px;
+              width: 40px;
+              border-radius: 50%;
+              object-fit: cover;
+            "
+          />
+          <span class="fw-bold d-none d-md-inline">J’LUXE HAIR</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3">
+            <form
+              class="d-flex"
+              role="search"
+              onsubmit="event.preventDefault()"
+            >
+              <input
+                class="form-control form-control-sm me-2"
+                type="search"
+                id="searchMessages"
+                placeholder="Search by name or phone..."
+              />
+              <button class="btn btn-outline-dark btn-sm" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </form>
+            <button class="btn btn-outline-danger btn-sm" id="signOutBtn">
+              <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="container page-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h4 mb-0">
+            <i class="bi bi-inbox-fill me-2"></i> Messages / Orders
+          </h1>
+          <small class="text-muted">Admin page to view customer orders.</small>
+        </div>
+        <span class="badge bg-dark badge-pill" id="messageCount"
+          >0 Messages</span
+        >
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="container pb-5 flex-grow-1">
+      <div class="card shadow-sm mb-3">
+        <div
+          class="card-body d-flex flex-wrap gap-2 justify-content-between align-items-center"
+        >
+          <div>
+            <strong>Filter:</strong>
+            <select
+              id="filterSelect"
+              class="form-select form-select-sm d-inline-block"
+              style="width: auto"
+            >
+              <option value="all">All</option>
+              <option value="today">Today</option>
+              <option value="week">Last 7 days</option>
+              <option value="month">Last 30 days</option>
+            </select>
+          </div>
+          <small class="text-muted"
+            >Data source: <code>/orders</code> in Firebase Realtime
+            Database</small
+          >
+        </div>
+      </div>
+
+      <!-- Messages container -->
+      <div id="messagesContainer" class="row g-3"></div>
+
+      <!-- Admin User Management -->
+      <div class="card shadow-sm mt-4">
+        <div class="card-body">
+          <!-- Create Admin -->
+          <h5>Create New Admin</h5>
+          <form id="createAdminForm">
+            <div class="mb-2">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Admin Email"
+                id="newAdminEmail"
+                required
+              />
+            </div>
+            <div class="mb-2">
+              <input
+                type="password"
+                class="form-control"
+                placeholder="Password"
+                id="newAdminPassword"
+                required
+              />
+            </div>
+            <button class="btn btn-success btn-sm" type="submit">
+              Create Admin
+            </button>
+            <div id="createAdminMsg" class="mt-2"></div>
+          </form>
+
+          <hr />
+
+          <!-- Change Password -->
+          <h5>Change Admin Password</h5>
+          <form id="changePasswordForm">
+            <div class="mb-2">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Admin Email"
+                id="changeAdminEmail"
+                required
+              />
+            </div>
+            <div class="mb-2">
+              <input
+                type="password"
+                class="form-control"
+                placeholder="New Password"
+                id="changeAdminPassword"
+                required
+              />
+            </div>
+            <button class="btn btn-warning btn-sm" type="submit">
+              Change Password
+            </button>
+            <div id="changePasswordMsg" class="mt-2"></div>
+          </form>
+
+          <hr />
+
+          <!-- Delete Admin -->
+          <h5>Delete Admin Account</h5>
+          <form id="deleteAdminForm">
+            <div class="mb-2">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Your Admin Email"
+                id="deleteAdminEmail"
+                required
+              />
+            </div>
+            <button class="btn btn-danger btn-sm" type="submit">
+              Delete Admin
+            </button>
+            <div id="deleteAdminMsg" class="mt-2"></div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-3 mt-4">
+      <div
+        class="container d-flex justify-content-between align-items-center small"
+      >
+        <div class="footer-social">
+          <a
+            href="https://www.facebook.com/YourPageName"
+            class="text-white me-3"
+          >
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/YourInstagramName"
+            class="text-white me-3"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/putur_number_here" class="text-white me-3">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.tiktok.com/@YourTikTokName"
+            class="text-white me-3"
+          >
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+        <div class="text-center flex-grow-1">
+          <i class="fa-solid fa-bag-shopping me-2"></i>
+          J’LUXE Hair Extensions &copy; <span id="year"></span>. All rights
+          reserved.
+        </div>
+        <div></div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Firebase setup
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        onValue,
+        update,
+        remove,
+      } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js";
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        updatePassword,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyD3oiSgydSE8gvHRBI6DOxbybOBxAv7MsU",
+        authDomain: "jluxe-shop-cfaf0.firebaseapp.com",
+        databaseURL: "https://jluxe-shop-cfaf0-default-rtdb.firebaseio.com",
+        projectId: "jluxe-shop-cfaf0",
+        storageBucket: "jluxe-shop-cfaf0.firebasestorage.app",
+        messagingSenderId: "918383750990",
+        appId: "1:918383750990:web:510048273177908295781f",
+        measurementId: "G-4NZ0LXKB47",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      const auth = getAuth(app);
+
+      // Sign out
+      const signOutBtn = document.getElementById("signOutBtn");
+      signOutBtn.addEventListener("click", () => {
+        signOut(auth)
+          .then(() => {
+            window.location.href = "index.html";
+          })
+          .catch(console.error);
+      });
+
+      // === Messages logic ===
+      const messagesContainer = document.getElementById("messagesContainer");
+      const messageCountSpan = document.getElementById("messageCount");
+      const searchInput = document.getElementById("searchMessages");
+      const filterSelect = document.getElementById("filterSelect");
+      let allMessages = [];
+
+      function formatDate(isoString) {
+        if (!isoString) return "";
+        const d = new Date(isoString);
+        return isNaN(d) ? isoString : d.toLocaleString();
+      }
+
+      function withinFilter(msg, filterValue) {
+        if (!msg.timestamp) return false;
+        const t = new Date(msg.timestamp);
+        if (isNaN(t)) return false;
+        const now = new Date();
+        const diffDays = (now - t) / (1000 * 60 * 60 * 24);
+        if (filterValue === "today") return diffDays < 1;
+        if (filterValue === "week") return diffDays <= 7;
+        if (filterValue === "month") return diffDays <= 30;
+        return true;
+      }
+
+      function renderMessages() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filterValue = filterSelect.value;
+
+        const filtered = allMessages.filter((m) => {
+          const name = (m.name || "").toLowerCase();
+          const phone = (m.phone || "").toLowerCase();
+          const matchesSearch =
+            query === "" || name.includes(query) || phone.includes(query);
+          const matchesFilter = withinFilter(m, filterValue);
+          return matchesSearch && matchesFilter;
+        });
+
+        messagesContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+          messagesContainer.innerHTML =
+            '<div class="col-12"><div class="alert alert-info mb-0">No messages found.</div></div>';
+        } else {
+          filtered.forEach((m) => {
+            const itemsHtml = (m.items || [])
+              .map(
+                (item, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${item.name || ""}<br/><small class="text-muted">${
+                  item.details || ""
+                }</small></td>
+                <td>GHS ${
+                  item.price?.toFixed ? item.price.toFixed(2) : item.price
+                }</td>
+              </tr>`
+              )
+              .join("");
+
+            const status = m.status || "pending";
+            const isDone = status === "done";
+
+            const col = document.createElement("div");
+            col.className = "col-12";
+            col.innerHTML = `
+              <div class="card message-card shadow-sm" data-order-id="${m.id}">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <h5 class="card-title mb-1">
+                        <i class="bi bi-person-circle me-1"></i>${m.name}
+                      </h5>
+                      <p class="small text-muted mb-0">
+                        Email: ${m.email} | Phone: ${m.phone} | Location: ${
+              m.location
+            }
+                      </p>
+                      <span class="badge ${
+                        isDone ? "bg-success" : "bg-secondary"
+                      } mt-1">
+                        <i class="bi bi-check2-circle me-1"></i>${
+                          isDone ? "Done" : "Pending"
+                        }
+                      </span>
+                    </div>
+                    <span class="badge bg-light text-dark border">
+                      <i class="bi bi-clock me-1"></i>${formatDate(m.timestamp)}
+                    </span>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-2">
+                      <thead>
+                        <tr><th>#</th><th>Item</th><th>Price</th></tr>
+                      </thead>
+                      <tbody>${itemsHtml}</tbody>
+                    </table>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center msg-actions">
+                    <p class="fw-bold mb-0">Total: GHS ${m.total}</p>
+                    <div class="d-flex align-items-center msg-actions">
+                      <button class="btn btn-sm ${
+                        isDone ? "btn-success" : "btn-outline-dark"
+                      } js-mark-done">
+                        <i class="bi ${
+                          isDone ? "bi-check2-circle" : "bi-check-circle"
+                        } me-1"></i>${
+              isDone ? "Mark as pending" : "Mark as done"
+            }
+                      </button>
+                      <button class="btn btn-sm btn-outline-danger js-delete-order" title="Delete order">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+            messagesContainer.appendChild(col);
+          });
+        }
+
+        messageCountSpan.textContent = `${filtered.length} Message${
+          filtered.length === 1 ? "" : "s"
+        }`;
+      }
+
+      const ordersRef = ref(db, "orders");
+      onValue(ordersRef, (snapshot) => {
+        allMessages = [];
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          const entries = Object.entries(data).reverse();
+          allMessages = entries.map(([id, value]) => ({
+            id,
+            name: value.customer?.name || "Unknown customer",
+            phone: value.customer?.phone || "N/A",
+            email: value.customer?.email || "N/A",
+            location: value.customer?.location || "N/A",
+            timestamp: value.timestamp,
+            total: value.total || 0,
+            items: value.items ? Object.values(value.items) : [],
+            status: value.status || "pending",
+          }));
+        }
+        renderMessages();
+      });
+
+      searchInput.addEventListener("input", renderMessages);
+      filterSelect.addEventListener("change", renderMessages);
+
+      messagesContainer.addEventListener("click", async (e) => {
+        const markBtn = e.target.closest(".js-mark-done");
+        const deleteBtn = e.target.closest(".js-delete-order");
+        const card = e.target.closest(".message-card");
+        if (!card) return;
+        const orderId = card.getAttribute("data-order-id");
+        if (!orderId) return;
+
+        if (markBtn) {
+          try {
+            const msg = allMessages.find((m) => m.id === orderId);
+            const currentStatus = msg?.status || "pending";
+            const newStatus = currentStatus === "done" ? "pending" : "done";
+            await update(ref(db, "orders/" + orderId), { status: newStatus });
+            msg.status = newStatus;
+            renderMessages();
+          } catch (err) {
+            console.error("Error updating status:", err);
+            alert("Failed to update status. Please try again.");
+          }
+        }
+
+        if (deleteBtn) {
+          const confirmDelete = confirm(
+            "Are you sure you want to delete this order?"
+          );
+          if (!confirmDelete) return;
+          try {
+            await remove(ref(db, "orders/" + orderId));
+            allMessages = allMessages.filter((m) => m.id !== orderId);
+            renderMessages();
+          } catch (err) {
+            console.error("Error deleting order:", err);
+            alert("Failed to delete order. Please try again.");
+          }
+        }
+      });
+
+      // === ADMIN MANAGEMENT ===
+      const createForm = document.getElementById("createAdminForm");
+      const createMsg = document.getElementById("createAdminMsg");
+      createForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("newAdminEmail").value.trim();
+        const password = document
+          .getElementById("newAdminPassword")
+          .value.trim();
+        createMsg.textContent = "";
+        try {
+          await createUserWithEmailAndPassword(auth, email, password);
+          createMsg.textContent = "Admin created successfully!";
+          createMsg.className = "text-success mt-2";
+          createForm.reset();
+        } catch (err) {
+          createMsg.textContent = "Error: " + err.message;
+          createMsg.className = "text-danger mt-2";
+        }
+      });
+
+      const changeForm = document.getElementById("changePasswordForm");
+      const changeMsg = document.getElementById("changePasswordMsg");
+      changeForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("changeAdminEmail").value.trim();
+        const newPassword = document
+          .getElementById("changeAdminPassword")
+          .value.trim();
+        changeMsg.textContent = "";
+        try {
+          if (auth.currentUser && auth.currentUser.email === email) {
+            await updatePassword(auth.currentUser, newPassword);
+            changeMsg.textContent = "Password changed successfully!";
+            changeMsg.className = "text-success mt-2";
+            changeForm.reset();
+          } else {
+            changeMsg.textContent =
+              "You can only change password for your currently logged-in account.";
+            changeMsg.className = "text-danger mt-2";
+          }
+        } catch (err) {
+          changeMsg.textContent = "Error: " + err.message;
+          changeMsg.className = "text-danger mt-2";
+        }
+      });
+
+      const deleteForm = document.getElementById("deleteAdminForm");
+      const deleteMsg = document.getElementById("deleteAdminMsg");
+      deleteForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("deleteAdminEmail").value.trim();
+        deleteMsg.textContent = "";
+        try {
+          if (auth.currentUser && auth.currentUser.email === email) {
+            await auth.currentUser.delete();
+            deleteMsg.textContent = "Admin account deleted successfully!";
+            deleteMsg.className = "text-success mt-2";
+            deleteForm.reset();
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 2000);
+          } else {
+            deleteMsg.textContent =
+              "You can only delete your own currently signed-in account.";
+            deleteMsg.className = "text-danger mt-2";
+          }
+        } catch (err) {
+          deleteMsg.textContent = "Error: " + err.message;
+          deleteMsg.className = "text-danger mt-2";
+        }
+      });
+    </script>
+  </body>
+</html>
